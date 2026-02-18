@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Técnicas y Trucos · Viaje a la Nieve 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ice:#e8f4ff; --sky:#5bc8f5; --deep:#0a2540; --accent:#ff5e3a;
+      --snow:#ffffff; --teal:#00c9a7; --gold:#ffd166;
+      --card-bg:rgba(255,255,255,0.07);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Nunito',sans-serif;background:var(--deep);color:var(--snow);overflow-x:hidden}
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:var(--deep)}
+    ::-webkit-scrollbar-thumb{background:var(--sky);border-radius:3px}
+
+    /* ── HERO ── */
+    .hero{
+      position:relative;min-height:45vh;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:3rem 1.5rem 4rem;overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;inset:0;
+      background:linear-gradient(160deg,#060f1e 0%,#0d2e5e 50%,#1a5c8a 100%);
+      z-index:0;
+    }
+    .mountains{position:absolute;bottom:0;left:0;right:0;z-index:1}
+    .mountains svg{width:100%;display:block}
+    .snowflakes{position:absolute;inset:0;z-index:2;pointer-events:none}
+    .flake{position:absolute;width:7px;height:7px;background:white;border-radius:50%;opacity:0;animation:fall linear infinite}
+    @keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:.9}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+    .hero-content{position:relative;z-index:10;max-width:800px}
+    .back-btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+      color:rgba(255,255,255,.8);font-weight:800;font-size:.85rem;
+      padding:.5rem 1.2rem;border-radius:50px;text-decoration:none;
+      letter-spacing:1px;text-transform:uppercase;
+      transition:background .2s,color .2s;margin-bottom:1.5rem;
+    }
+    .back-btn:hover{background:rgba(255,255,255,.18);color:white}
+    .hero h1{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(3rem,9vw,7rem);line-height:.95;
+      color:white;text-shadow:0 0 60px rgba(91,200,245,.4);
+      animation:slideUp .6s ease both .2s;
+    }
+    .hero h1 span{color:var(--sky)}
+    .hero-sub{font-size:1.1rem;font-weight:700;opacity:.8;margin-top:.8rem;animation:slideUp .6s ease both .4s}
+    .hero-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem;animation:slideUp .6s ease both .6s}
+    .hero-pill{
+      background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+      padding:.45rem 1.1rem;border-radius:50px;font-weight:700;font-size:.85rem;
+    }
+    @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ── MAIN ── */
+    .main{max-width:1140px;margin:0 auto;padding:3.5rem 1.5rem 5rem}
+
+    /* Sport tabs */
+    .sport-tabs{display:flex;gap:.8rem;margin-bottom:2rem;flex-wrap:wrap}
+    .sport-tab{
+      font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:1px;
+      padding:.8rem 2.2rem;border-radius:50px;
+      border:2px solid rgba(255,255,255,.15);background:transparent;
+      color:rgba(255,255,255,.45);cursor:pointer;transition:all .25s;
+    }
+    .sport-tab.active-ski{background:linear-gradient(135deg,#5bc8f5,#2ba8d8);border-color:transparent;color:var(--deep);box-shadow:0 6px 28px rgba(91,200,245,.4)}
+    .sport-tab.active-snow{background:linear-gradient(135deg,#ff5e3a,#ff9a3a);border-color:transparent;color:white;box-shadow:0 6px 28px rgba(255,94,58,.45)}
+    .sport-tab:not(.active-ski):not(.active-snow):hover{border-color:rgba(255,255,255,.4);color:white}
+
+    /* Nivel filters */
+    .nivel-wrap{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem;align-items:center}
+    .filter-label{font-weight:800;font-size:.82rem;opacity:.5;text-transform:uppercase;letter-spacing:1px;margin-right:.3rem}
+    .nivel-btn{
+      font-size:.78rem;font-weight:800;padding:.45rem 1.2rem;border-radius:50px;
+      border:1px solid rgba(255,255,255,.2);background:transparent;
+      color:rgba(255,255,255,.55);cursor:pointer;transition:all .2s;
+      text-transform:uppercase;letter-spacing:1px;
+    }
+    .nivel-btn.on{border-color:transparent;color:white}
+    .nivel-btn.on.iniciacion{background:var(--teal);box-shadow:0 4px 14px rgba(0,201,167,.4)}
+    .nivel-btn.on.intermedio{background:var(--sky);color:var(--deep);box-shadow:0 4px 14px rgba(91,200,245,.4)}
+    .nivel-btn.on.avanzado{background:var(--accent);box-shadow:0 4px 14px rgba(255,94,58,.4)}
+    .nivel-btn.on.trucos{background:var(--gold);color:var(--deep);box-shadow:0 4px 14px rgba(255,209,102,.4)}
+
+    /* Panel */
+    .tecnica-panel{display:none}
+    .tecnica-panel.active{display:block}
+
+    /* Cards */
+    .tec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.3rem}
+
+    .tec-card{
+      background:var(--card-bg);border:1px solid rgba(255,255,255,.09);
+      border-radius:22px;padding:1.7rem 1.9rem;
+      transition:transform .2s,border-color .2s,box-shadow .2s;
+      position:relative;overflow:hidden;
+      opacity:0;transform:translateY(24px);
+    }
+    .tec-card.visible{opacity:1;transform:translateY(0);transition:transform .45s ease,border-color .2s,box-shadow .2s,opacity .45s ease}
+    .tec-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:22px 22px 0 0;
+    }
+    .tec-card.iniciacion::before{background:var(--teal)}
+    .tec-card.intermedio::before{background:var(--sky)}
+    .tec-card.avanzado::before{background:var(--accent)}
+    .tec-card.trucos::before{background:var(--gold)}
+    .tec-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.22);box-shadow:0 18px 48px rgba(0,0,0,.4)}
+    .tec-card[data-hidden="true"]{display:none}
+
+    .tec-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;margin-bottom:.9rem}
+    .tec-icon{font-size:2.2rem;flex-shrink:0}
+    .tec-nivel-tag{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;padding:.25rem .7rem;border-radius:50px}
+    .tec-nivel-tag.iniciacion{background:rgba(0,201,167,.2);color:var(--teal)}
+    .tec-nivel-tag.intermedio{background:rgba(91,200,245,.2);color:var(--sky)}
+    .tec-nivel-tag.avanzado{background:rgba(255,94,58,.2);color:var(--accent)}
+    .tec-nivel-tag.trucos{background:rgba(255,209,102,.2);color:var(--gold)}
+
+    .tec-name{font-weight:900;font-size:1.15rem;margin-bottom:.55rem;line-height:1.2}
+    .tec-desc{font-size:.9rem;opacity:.75;line-height:1.7;margin-bottom:1rem}
+    .tec-tips{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+    .tec-tips li{font-size:.82rem;opacity:.65;display:flex;align-items:flex-start;gap:.4rem}
+    .tec-tips li::before{content:'›';font-size:1.1rem;font-weight:900;opacity:1;flex-shrink:0;margin-top:-.05rem}
+    .tec-card.iniciacion .tec-tips li::before{color:var(--teal)}
+    .tec-card.intermedio .tec-tips li::before{color:var(--sky)}
+    .tec-card.avanzado   .tec-tips li::before{color:var(--accent)}
+    .tec-card.trucos     .tec-tips li::before{color:var(--gold)}
+
+    .tec-fun{margin-top:1rem;padding:.55rem .9rem;border-radius:10px;font-size:.8rem;font-weight:700}
+    .tec-card.iniciacion .tec-fun{background:rgba(0,201,167,.1);color:var(--teal)}
+    .tec-card.intermedio .tec-fun{background:rgba(91,200,245,.1);color:var(--sky)}
+    .tec-card.avanzado   .tec-fun{background:rgba(255,94,58,.1);color:var(--accent)}
+    .tec-card.trucos     .tec-fun{background:rgba(255,209,102,.1);color:var(--gold)}
+
+    /* Difficultylegend */
+    .legend{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:2rem;padding:1.2rem 1.5rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px}
+    .legend-item{display:flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;opacity:.75}
+    .legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+    /* Count badge */
+    .count-badge{
+      font-size:.8rem;font-weight:800;opacity:.55;
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+      padding:.2rem .7rem;border-radius:50px;margin-left:auto;
+    }
+
+    .no-results{text-align:center;padding:4rem;opacity:.5;font-size:1.1rem;font-weight:700;display:none}
+
+    /* Search */
+    .search-wrap{position:relative;max-width:400px;margin-bottom:2rem}
+    .search-wrap input{
+      width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+      border-radius:50px;padding:.75rem 1.4rem .75rem 3rem;
+      color:white;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:600;
+      transition:border-color .2s,background .2s;outline:none;
+    }
+    .search-wrap input::placeholder{opacity:.4}
+    .search-wrap input:focus{border-color:var(--sky);background:rgba(255,255,255,.1)}
+    .search-icon{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);font-size:1rem;opacity:.5;pointer-events:none}
+
+    /* Scroll reveal */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .55s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* Responsive */
+    @media(max-width:600px){.hero h1{font-size:3.5rem}}
+
+    /* Fun floating emoji in hero */
+    .float-emoji{
+      position:absolute;font-size:3.5rem;opacity:.08;animation:floatAround linear infinite;pointer-events:none;z-index:3;
+    }
+    @keyframes floatAround{
+      0%{transform:translate(0,0) rotate(0deg)}
+      25%{transform:translate(30px,-20px) rotate(15deg)}
+      50%{transform:translate(-20px,10px) rotate(-10deg)}
+      75%{transform:translate(15px,25px) rotate(8deg)}
+      100%{transform:translate(0,0) rotate(0deg)}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="snowflakes" id="snowflakes"></div>
+
+  <!-- floating emojis -->
+  <div class="float-emoji" style="top:12%;left:8%;animation-duration:12s;">🎿</div>
+  <div class="float-emoji" style="top:20%;right:10%;animation-duration:9s;animation-delay:-3s;">🏂</div>
+  <div class="float-emoji" style="bottom:25%;left:15%;animation-duration:14s;animation-delay:-6s;">⭐</div>
+  <div class="float-emoji" style="bottom:20%;right:12%;animation-duration:11s;animation-delay:-2s;">❄️</div>
+
+  <div class="mountains">
+    <svg viewBox="0 0 1440 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <polygon points="0,200 300,50 500,140 720,10 960,120 1200,40 1440,90 1440,200" fill="#0a2540" opacity=".9"/>
+      <polygon points="0,200 200,100 420,170 640,40 860,150 1100,70 1300,130 1440,80 1440,200" fill="#0d2e5e" opacity=".6"/>
+      <polygon points="0,200 150,160 300,190 500,140 700,180 900,130 1150,170 1440,145 1440,200" fill="#0a2540"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <a class="back-btn" href="viaje_nieve_2026.html">← Volver al viaje</a>
+    <h1>TÉCNICAS<br/><span>&amp; TRUCOS</span></h1>
+    <p class="hero-sub">🎿 Esquí · 🏂 Snowboard · Desde iniciación hasta pro</p>
+    <div class="hero-pills">
+      <div class="hero-pill">🟢 Iniciación</div>
+      <div class="hero-pill">🔵 Intermedio</div>
+      <div class="hero-pill">🔴 Avanzado</div>
+      <div class="hero-pill">⭐ Trucos</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MAIN ═══════ -->
+<div class="main">
+
+  <!-- Sport tabs -->
+  <div class="sport-tabs reveal">
+    <button class="sport-tab active-ski" onclick="switchSport('ski',this)">🎿 Esquí</button>
+    <button class="sport-tab" onclick="switchSport('snow',this)">🏂 Snowboard</button>
+  </div>
+
+  <!-- ── ESQUÍ ── -->
+  <div class="tecnica-panel active" id="panel-ski">
+
+    <div class="nivel-wrap reveal">
+      <span class="filter-label">Nivel:</span>
+      <button class="nivel-btn on iniciacion" onclick="filterNivel('ski','iniciacion',this)">🟢 Iniciación</button>
+      <button class="nivel-btn on intermedio" onclick="filterNivel('ski','intermedio',this)">🔵 Intermedio</button>
+      <button class="nivel-btn on avanzado"   onclick="filterNivel('ski','avanzado',this)">🔴 Avanzado</button>
+      <button class="nivel-btn on trucos"     onclick="filterNivel('ski','trucos',this)">⭐ Trucos</button>
+      <span class="count-badge" id="count-ski"></span>
+    </div>
+
+    <div class="search-wrap reveal">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-ski" placeholder="Buscar técnica..." oninput="searchCards('ski',this.value)"/>
+    </div>
+
+    <div class="legend reveal">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div> Iniciación – Para empezar desde cero</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--sky)"></div> Intermedio – Ya ruedas solo</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> Avanzado – Pistas negras</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> Trucos – Snowpark & freestyle</div>
+    </div>
+
+    <div class="tec-grid" id="grid-ski">
+
+      <div class="tec-card iniciacion">
+        <div class="tec-top"><span class="tec-icon">🧍</span><span class="tec-nivel-tag iniciacion">Iniciación</span></div>
+        <div class="tec-name">Posición básica (Stance)</div>
+        <div class="tec-desc">La base de todo. Rodillas flexionadas, peso centrado, brazos ligeramente adelante y mirada al frente.</div>
+        <ul class="tec-tips">
+          <li>Dobla las rodillas como si fueras a sentarte</li>
+          <li>Mantén los talones en el suelo dentro de la bota</li>
+          <li>Relaja los hombros y respira</li>
+        </ul>
+        <div class="tec-fun">💡 Si te duelen los cuádriceps al acabar el día, ¡lo estás haciendo bien!</div>
+      </div>
+
+      <div class="tec-card iniciacion">
+        <div class="tec-top"><span class="tec-icon">🔺</span><span class="tec-nivel-tag iniciacion">Iniciación</span></div>
+        <div class="tec-name">Cuña o Pizza</div>
+        <div class="tec-desc">Forma de V con los esquís poniendo las puntas juntas. Técnica de frenado y control de velocidad para principiantes.</div>
+        <ul class="tec-tips">
+          <li>Junta las puntas, separa los talones</li>
+          <li>Más cuña = más freno</li>
+          <li>Presiona los cantos internos para frenar</li>
+        </ul>
+        <div class="tec-fun">🍕 ¡Todos empezamos haciendo pizza!</div>
+      </div>
+
+      <div class="tec-card iniciacion">
+        <div class="tec-top"><span class="tec-icon">↩️</span><span class="tec-nivel-tag iniciacion">Iniciación</span></div>
+        <div class="tec-name">Giro en cuña</div>
+        <div class="tec-desc">Primer giro real. Desde la posición de cuña, desplaza el peso al esquí exterior para cambiar de dirección.</div>
+        <ul class="tec-tips">
+          <li>Mira hacia donde quieres ir</li>
+          <li>Carga el peso en el esquí de fuera del giro</li>
+          <li>Deja que el esquí te lleve, no fuerces</li>
+        </ul>
+        <div class="tec-fun">🎯 Donde van los ojos, van los esquís</div>
+      </div>
+
+      <div class="tec-card intermedio">
+        <div class="tec-top"><span class="tec-icon">🔄</span><span class="tec-nivel-tag intermedio">Intermedio</span></div>
+        <div class="tec-name">Giro paralelo</div>
+        <div class="tec-desc">Los esquís van paralelos en todo momento. Más velocidad, más control y aspecto mucho más estiloso que la cuña.</div>
+        <ul class="tec-tips">
+          <li>Inicia el giro con las rodillas, no con el cuerpo</li>
+          <li>Flexiona al inicio del giro, extiéndete al final</li>
+          <li>Los bastones marcan el ritmo: planta-giro-planta</li>
+        </ul>
+        <div class="tec-fun">⚡ Con giro paralelo ya puedes bajar pistas azules y rojas</div>
+      </div>
+
+      <div class="tec-card intermedio">
+        <div class="tec-top"><span class="tec-icon">🌊</span><span class="tec-nivel-tag intermedio">Intermedio</span></div>
+        <div class="tec-name">Carving</div>
+        <div class="tec-desc">Giro sobre el canto del esquí sin apenas deslizamiento lateral. Deja marcas limpias en la nieve como raíles de tren.</div>
+        <ul class="tec-tips">
+          <li>Inclina el cuerpo hacia el interior del giro</li>
+          <li>Presiona el canto del esquí con toda la pierna</li>
+          <li>Deja que el esquí describa el arco solo</li>
+        </ul>
+        <div class="tec-fun">🎵 El sonido del carving bien hecho es un siseo limpio y continuo</div>
+      </div>
+
+      <div class="tec-card intermedio">
+        <div class="tec-top"><span class="tec-icon">🚗</span><span class="tec-nivel-tag intermedio">Intermedio</span></div>
+        <div class="tec-name">Control de velocidad</div>
+        <div class="tec-desc">Combina giros cortos, deriva y presión para regular la velocidad en cualquier pendiente.</div>
+        <ul class="tec-tips">
+          <li>Giros más cerrados = menos velocidad</li>
+          <li>Cruza la pista en diagonal para reducir</li>
+          <li>Nunca frenes en seco en mitad de pista</li>
+        </ul>
+        <div class="tec-fun">🚦 La FIS dice: ¡siempre adapta la velocidad al entorno!</div>
+      </div>
+
+      <div class="tec-card avanzado">
+        <div class="tec-top"><span class="tec-icon">💥</span><span class="tec-nivel-tag avanzado">Avanzado</span></div>
+        <div class="tec-name">Moguls (baches)</div>
+        <div class="tec-desc">Técnica para descender campos de montículos de nieve. Requiere absorción dinámica y reacción rápida.</div>
+        <ul class="tec-tips">
+          <li>Dobla mucho las rodillas al subir el mogul</li>
+          <li>Gira en la cima del bache, no en el valle</li>
+          <li>Mantén el tronco quieto, trabajan solo las piernas</li>
+        </ul>
+        <div class="tec-fun">🏆 Los moguls son el gym de las piernas del esquiador</div>
+      </div>
+
+      <div class="tec-card avanzado">
+        <div class="tec-top"><span class="tec-icon">🏔️</span><span class="tec-nivel-tag avanzado">Avanzado</span></div>
+        <div class="tec-name">Giro corto rítmico</div>
+        <div class="tec-desc">Serie de giros cortos y rápidos con ritmo constante. La joya de la corona del esquí técnico en pistas empinadas.</div>
+        <ul class="tec-tips">
+          <li>Planta del bastón precisa y rápida</li>
+          <li>Extensión-flexión continua y rítmica</li>
+          <li>Mira siempre 2-3 giros por delante</li>
+        </ul>
+        <div class="tec-fun">🎶 El giro corto tiene ritmo: es como bailar en la nieve</div>
+      </div>
+
+      <div class="tec-card trucos">
+        <div class="tec-top"><span class="tec-icon">🌀</span><span class="tec-nivel-tag trucos">Truco</span></div>
+        <div class="tec-name">360°</div>
+        <div class="tec-desc">Rotación completa en el aire. El primer truco aéreo que aprende la mayoría de esquiadores en el snowpark.</div>
+        <ul class="tec-tips">
+          <li>Busca un kicker pequeño para empezar</li>
+          <li>Gira con los hombros, no con las caderas</li>
+          <li>Spot el aterrizaje: busca el suelo con la vista</li>
+        </ul>
+        <div class="tec-fun">⭐ ¡El 360 en esquí mola el doble que en snowboard!</div>
+      </div>
+
+      <div class="tec-card trucos">
+        <div class="tec-top"><span class="tec-icon">🤸</span><span class="tec-nivel-tag trucos">Truco</span></div>
+        <div class="tec-name">Spread Eagle</div>
+        <div class="tec-desc">Salto abriendo brazos y piernas en X en el aire. Truco clásico y muy vistoso para iniciarse en los parques.</div>
+        <ul class="tec-tips">
+          <li>Salta con confianza desde el kicker</li>
+          <li>Abre brazos y piernas en el punto más alto</li>
+          <li>Recoge antes de aterrizar</li>
+        </ul>
+        <div class="tec-fun">🦅 Pareces un águila… o un muñeco de nieve volador 😂</div>
+      </div>
+
+      <div class="tec-card trucos">
+        <div class="tec-top"><span class="tec-icon">🎭</span><span class="tec-nivel-tag trucos">Truco</span></div>
+        <div class="tec-name">Rail Slide</div>
+        <div class="tec-desc">Deslizarse sobre una barra metálica con los esquís. Viene directamente del skateboarding y del snowboard.</div>
+        <ul class="tec-tips">
+          <li>Apunta al centro del rail con seguridad</li>
+          <li>Peso centrado, brazos equilibrando</li>
+          <li>Mira el final del rail, no tus pies</li>
+        </ul>
+        <div class="tec-fun">🛹 Misma filosofía que el skate: ¡estilo sobre todo!</div>
+      </div>
+
+    </div>
+    <div class="no-results" id="no-ski">😅 Selecciona al menos un nivel o prueba otra búsqueda</div>
+  </div>
+
+  <!-- ── SNOWBOARD ── -->
+  <div class="tecnica-panel" id="panel-snow">
+
+    <div class="nivel-wrap reveal">
+      <span class="filter-label">Nivel:</span>
+      <button class="nivel-btn on iniciacion" onclick="filterNivel('snow','iniciacion',this)">🟢 Iniciación</button>
+      <button class="nivel-btn on intermedio" onclick="filterNivel('snow','intermedio',this)">🔵 Intermedio</button>
+      <button class="nivel-btn on avanzado"   onclick="filterNivel('snow','avanzado',this)">🔴 Avanzado</button>
+      <button class="nivel-btn on trucos"     onclick="filterNivel('snow','trucos',this)">⭐ Trucos</button>
+      <span class="count-badge" id="count-snow"></span>
+    </div>
+
+    <div class="search-wrap reveal">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-snow" placeholder="Buscar técnica..." oninput="searchCards('snow',this.value)"/>
+    </div>
+
+    <div class="legend reveal">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div> Iniciación – Para empezar desde cero</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--sky)"></div> Intermedio – Ya enlazas giros</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> Avanzado – Pistas y parques</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> Trucos – Freestyle puro</div>
+    </div>
+
+    <div class="tec-grid" id="grid-snow">
+
+      <div class="tec-card iniciacion">
+        <div class="tec-top"><span class="tec-icon">🏂</span><span class="tec-nivel-tag iniciacion">Iniciación</span></div>
+        <div class="tec-name">Stance y posición</div>
+        <div class="tec-desc">El pie delantero apunta hacia la dirección de marcha. Rodillas flexionadas, peso ligeramente hacia delante.</div>
+        <ul class="tec-tips">
+          <li>Elige: pie izquierdo delante (regular) o derecho (goofy)</li>
+          <li>Ángulo de fijaciones entre 15° y 21°</li>
+          <li>Hombros alineados con la tabla</li>
+        </ul>
+        <div class="tec-fun">🤔 ¿No sabes qué pie va delante? Piensa cuál usas para dar una patada</div>
+      </div>
+
+      <div class="tec-card iniciacion">
+        <div class="tec-top"><span class="tec-icon">⛓️</span><span class="tec-nivel-tag iniciacion">Iniciación</span></div>
+        <div class="tec-name">Caídas seguras</div>
+        <div class="tec-desc">En snowboard las caídas son inevitables al principio. Aprender a caer bien evita lesiones de muñecas y rodillas.</div>
+        <ul class="tec-tips">
+          <li>Cae hacia los antebrazos, no con las manos abiertas</li>
+          <li>Encoge y rueda en vez de resistir</li>
+          <li>Muñequeras: mejor invertirlas que una fractura</li>
+        </ul>
+        <div class="tec-fun">😅 El primer día todos acabamos con el trasero lleno de nieve</div>
+      </div>
+
+      <div class="tec-card iniciacion">
+        <div class="tec-top"><span class="tec-icon">🦶</span><span class="tec-nivel-tag iniciacion">Iniciación</span></div>
+        <div class="tec-name">Deslizamiento de talón y punta</div>
+        <div class="tec-desc">Control básico del frenado usando el canto de talón o de punta. La base para todo lo demás.</div>
+        <ul class="tec-tips">
+          <li>Talón: siéntate como en una silla invisible</li>
+          <li>Punta: arrodíllate hacia la nieve</li>
+          <li>Controla la presión progresivamente</li>
+        </ul>
+        <div class="tec-fun">🎮 Es como controlar un joystick con todo el cuerpo</div>
+      </div>
+
+      <div class="tec-card intermedio">
+        <div class="tec-top"><span class="tec-icon">🔄</span><span class="tec-nivel-tag intermedio">Intermedio</span></div>
+        <div class="tec-name">Giro enlazado (Linked Turns)</div>
+        <div class="tec-desc">Pasar suavemente del canto de talón al de punta encadenando giros. El momento en que "todo hace clic".</div>
+        <ul class="tec-tips">
+          <li>Mira hacia donde quieres ir antes de girar</li>
+          <li>Rota hombros y caderas juntos</li>
+          <li>El cambio de canto debe ser suave, no brusco</li>
+        </ul>
+        <div class="tec-fun">🔥 Cuando encadenas tus primeros giros, la sonrisa no se te va en todo el día</div>
+      </div>
+
+      <div class="tec-card intermedio">
+        <div class="tec-top"><span class="tec-icon">🌊</span><span class="tec-nivel-tag intermedio">Intermedio</span></div>
+        <div class="tec-name">Carving en snowboard</div>
+        <div class="tec-desc">Giros sobre el canto sin deslizamiento lateral. La tabla deja dos líneas paralelas limpias en la nieve.</div>
+        <ul class="tec-tips">
+          <li>Inclínate agresivamente hacia el interior del giro</li>
+          <li>Rodilla delantera apunta al suelo en giro de punta</li>
+          <li>En giro de talón, saca el trasero hacia afuera</li>
+        </ul>
+        <div class="tec-fun">✂️ Una tabla bien afilada es esencial para hacer buen carving</div>
+      </div>
+
+      <div class="tec-card intermedio">
+        <div class="tec-top"><span class="tec-icon">🏄</span><span class="tec-nivel-tag intermedio">Intermedio</span></div>
+        <div class="tec-name">Ride Switch (Fakie)</div>
+        <div class="tec-desc">Montar con el pie "equivocado" delante. Incómodo al principio pero esencial para el freestyle.</div>
+        <ul class="tec-tips">
+          <li>Empieza en llano o pendiente muy suave</li>
+          <li>Flexiona más para compensar la incomodidad</li>
+          <li>Practica los giros básicos en switch</li>
+        </ul>
+        <div class="tec-fun">🔁 El switch es al snowboard lo que el pie cambiado al fútbol</div>
+      </div>
+
+      <div class="tec-card avanzado">
+        <div class="tec-top"><span class="tec-icon">💨</span><span class="tec-nivel-tag avanzado">Avanzado</span></div>
+        <div class="tec-name">Nollie y Ollie</div>
+        <div class="tec-desc">Saltos sin kicker usando la flexibilidad de la tabla. El ollie carga en el pie trasero, el nollie en el delantero.</div>
+        <ul class="tec-tips">
+          <li>Ollie: carga en pie trasero, empuja y salta con el delantero</li>
+          <li>Nollie: al revés, carga en nose y libera el tail</li>
+          <li>Practica primero en pista plana</li>
+        </ul>
+        <div class="tec-fun">🛹 El ollie viene directamente del skateboarding de Tony Hawk</div>
+      </div>
+
+      <div class="tec-card avanzado">
+        <div class="tec-top"><span class="tec-icon">🌪️</span><span class="tec-nivel-tag avanzado">Avanzado</span></div>
+        <div class="tec-name">Half Pipe</div>
+        <div class="tec-desc">Bajar por una estructura semicircular haciendo trucos en los labios. Disciplina olímpica desde 1998.</div>
+        <ul class="tec-tips">
+          <li>Entra perpendicular a la pared</li>
+          <li>Sube de talón, baja de talón; sube de punta, baja de punta</li>
+          <li>Gana altura antes de intentar trucos</li>
+        </ul>
+        <div class="tec-fun">🥇 Shaun White ganó 3 oros olímpicos en half pipe</div>
+      </div>
+
+      <div class="tec-card trucos">
+        <div class="tec-top"><span class="tec-icon">🔃</span><span class="tec-nivel-tag trucos">Truco</span></div>
+        <div class="tec-name">Frontside 180</div>
+        <div class="tec-desc">Rotación de medio giro (180°) hacia el frente. El primer truco aéreo del snowboarder freestyle.</div>
+        <ul class="tec-tips">
+          <li>Gira los hombros hacia el frontside antes de saltar</li>
+          <li>La vista al aterrizaje lo es todo</li>
+          <li>Aterriza switch y para limpiamente</li>
+        </ul>
+        <div class="tec-fun">🌅 El frontside 180 te abre las puertas del snowpark</div>
+      </div>
+
+      <div class="tec-card trucos">
+        <div class="tec-top"><span class="tec-icon">🤙</span><span class="tec-nivel-tag trucos">Truco</span></div>
+        <div class="tec-name">Grabs (Indy, Mute, Melon)</div>
+        <div class="tec-desc">Agarrar la tabla con la mano en el aire. Añade estilo a cualquier salto. Hay más de 20 grabs distintos.</div>
+        <ul class="tec-tips">
+          <li>Indy: mano trasera agarra el canto de punta</li>
+          <li>Mute: mano delantera agarra canto de punta</li>
+          <li>Melon: mano trasera agarra canto de talón</li>
+        </ul>
+        <div class="tec-fun">🤘 Los grabs son el lenguaje secreto del freestyle</div>
+      </div>
+
+      <div class="tec-card trucos">
+        <div class="tec-top"><span class="tec-icon">🌀</span><span class="tec-nivel-tag trucos">Truco</span></div>
+        <div class="tec-name">Backside 360</div>
+        <div class="tec-desc">Rotación completa hacia atrás. Uno de los trucos más icónicos y visualmente impresionantes del snowboard.</div>
+        <ul class="tec-tips">
+          <li>Mira por encima del hombro trasero al saltar</li>
+          <li>Recoge las rodillas para girar más rápido</li>
+          <li>Spot el aterrizaje en la última fase</li>
+        </ul>
+        <div class="tec-fun">🎥 El BS 360 es el truco más fotografiado en los snowparks</div>
+      </div>
+
+    </div>
+    <div class="no-results" id="no-snow">😅 Selecciona al menos un nivel o prueba otra búsqueda</div>
+  </div>
+
+</div><!-- end main -->
+
+<script>
+  // ── SNOWFLAKES ──
+  const sf = document.getElementById('snowflakes');
+  for(let i=0;i<50;i++){
+    const f=document.createElement('div');f.className='flake';
+    const s=Math.random()*7+3;
+    f.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*8+5}s;animation-delay:${Math.random()*8}s;`;
+    sf.appendChild(f);
+  }
+
+  // ── SCROLL REVEAL ──
+  const revEls = document.querySelectorAll('.reveal');
+  const revObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); revObs.unobserve(e.target); }});
+  },{threshold:.1});
+  revEls.forEach(r=>revObs.observe(r));
+
+  // ── CARD REVEAL ──
+  const cardObs = new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*60); cardObs.unobserve(e.target); }});
+  },{threshold:.05});
+  document.querySelectorAll('.tec-card').forEach(c=>cardObs.observe(c));
+
+  // ── STATE ──
+  const activeLevels = {
+    ski:  new Set(['iniciacion','intermedio','avanzado','trucos']),
+    snow: new Set(['iniciacion','intermedio','avanzado','trucos'])
+  };
+  const searchTerms = { ski:'', snow:'' };
+
+  // ── SPORT TAB ──
+  function switchSport(sport,btn){
+    document.querySelectorAll('.sport-tab').forEach(t=>t.classList.remove('active-ski','active-snow'));
+    btn.classList.add(sport==='ski'?'active-ski':'active-snow');
+    document.querySelectorAll('.tecnica-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+sport).classList.add('active');
+    updateCount(sport);
+  }
+
+  // ── LEVEL FILTER ──
+  function filterNivel(sport,nivel,btn){
+    const set=activeLevels[sport];
+    if(set.has(nivel)){set.delete(nivel);btn.classList.remove('on');}
+    else{set.add(nivel);btn.classList.add('on');}
+    applyFilter(sport);
+  }
+
+  // ── SEARCH ──
+  function searchCards(sport,val){
+    searchTerms[sport]=val.toLowerCase().trim();
+    applyFilter(sport);
+  }
+
+  // ── APPLY FILTER ──
+  function applyFilter(sport){
+    const grid=document.getElementById('grid-'+sport);
+    const cards=grid.querySelectorAll('.tec-card');
+    const set=activeLevels[sport];
+    const term=searchTerms[sport];
+    let visible=0;
+    cards.forEach(c=>{
+      const lvl=[...c.classList].find(cl=>['iniciacion','intermedio','avanzado','trucos'].includes(cl));
+      const text=c.textContent.toLowerCase();
+      const show=set.has(lvl)&&(term===''||text.includes(term));
+      c.setAttribute('data-hidden',show?'false':'true');
+      c.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    document.getElementById('no-'+sport).style.display=visible===0?'block':'none';
+    updateCount(sport);
+  }
+
+  function updateCount(sport){
+    const grid=document.getElementById('grid-'+sport);
+    const visible=grid.querySelectorAll('.tec-card:not([data-hidden="true"])').length;
+    const total=grid.querySelectorAll('.tec-card').length;
+    document.getElementById('count-'+sport).textContent=visible+' / '+total+' técnicas';
+  }
+
+  // Init counts
+  updateCount('ski');
+  updateCount('snow');
+</script>
+</body>
+</html>

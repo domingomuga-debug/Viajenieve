@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Viaje a la Nieve 2026 – IES San Benito</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ice: #e8f4ff;
+      --sky: #5bc8f5;
+      --deep: #0a2540;
+      --accent: #ff5e3a;
+      --snow: #ffffff;
+      --teal: #00c9a7;
+      --gold: #ffd166;
+      --card-bg: rgba(255,255,255,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--deep);
+      color: var(--snow);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--deep); }
+    ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 3px; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(170deg, #0a1628 0%, #0d2e5e 40%, #1a5c8a 70%, #5bc8f5 100%);
+      z-index: 0;
+    }
+
+    /* animated mountains */
+    .mountains {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 1;
+    }
+    .mountains svg { width: 100%; display: block; }
+
+    /* snowflakes */
+    .snowflakes {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    }
+    .flake {
+      position: absolute;
+      width: 8px; height: 8px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-weight: 900;
+      font-size: .85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: .4rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      animation: popIn .5s ease both .3s;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      color: white;
+      text-shadow: 0 0 60px rgba(91,200,245,0.5);
+      animation: slideUp .7s ease both .4s;
+    }
+    .hero h1 span { color: var(--sky); }
+
+    .hero-sub {
+      margin-top: 1.2rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      opacity: .85;
+      animation: slideUp .7s ease both .6s;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      animation: slideUp .7s ease both .8s;
+    }
+    .meta-pill {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: .6rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: .95rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .cta {
+      margin-top: 2.5rem;
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 30px rgba(255,94,58,.5);
+      transition: transform .2s, box-shadow .2s;
+      animation: slideUp .7s ease both 1s;
+    }
+    .cta:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 40px rgba(255,94,58,.6); }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+      color: var(--sky);
+      display: block;
+      margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── ALERTA IMPORTANTE ── */
+    .alert-banner {
+      background: linear-gradient(135deg, var(--accent), #ff9a3a);
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 10px 40px rgba(255,94,58,.3);
+    }
+    .alert-icon { font-size: 3rem; flex-shrink: 0; }
+    .alert-text h3 { font-size: 1.4rem; font-weight: 900; }
+    .alert-text p { opacity: .9; margin-top: .3rem; }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--sky), var(--teal));
+      border-radius: 2px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 1.8rem 2rem;
+      transition: transform .2s, border-color .2s;
+    }
+    .tl-item:hover { transform: translateX(6px); border-color: var(--sky); }
+    .tl-dot {
+      position: absolute;
+      left: -3.05rem; top: 1.8rem;
+      width: 18px; height: 18px;
+      background: var(--sky);
+      border-radius: 50%;
+      border: 3px solid var(--deep);
+      box-shadow: 0 0 0 4px rgba(91,200,245,.3);
+    }
+    .tl-date {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--sky);
+      letter-spacing: 1px;
+    }
+    .tl-title { font-weight: 900; font-size: 1.15rem; margin: .3rem 0 .8rem; }
+    .tl-body { font-size: .95rem; opacity: .85; line-height: 1.7; }
+    .tl-flight {
+      display: inline-block;
+      background: rgba(91,200,245,.15);
+      border: 1px solid rgba(91,200,245,.3);
+      border-radius: 10px;
+      padding: .4rem 1rem;
+      font-weight: 700;
+      font-size: .88rem;
+      margin-top: .8rem;
+      color: var(--sky);
+    }
+
+    /* ── INCLUDES GRID ── */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .include-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 1.5rem 1.8rem;
+      transition: transform .2s, background .2s;
+    }
+    .include-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.12); }
+    .include-card h4 { font-weight: 900; font-size: 1.05rem; margin-bottom: .8rem; display: flex; align-items: center; gap: .6rem; }
+    .include-card ul { list-style: none; }
+    .include-card li {
+      padding: .35rem 0;
+      font-size: .92rem;
+      opacity: .85;
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+    }
+    .include-card li::before { content: '✓'; color: var(--teal); font-weight: 900; flex-shrink: 0; }
+
+    /* ── EQUIPAJE ── */
+    .equip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .equip-card {
+      border-radius: 20px;
+      padding: 1.8rem;
+      transition: transform .2s;
+    }
+    .equip-card:hover { transform: scale(1.02); }
+    .equip-card.snow-card { background: linear-gradient(135deg, #1a5c8a, #0d2e5e); border: 1px solid rgba(91,200,245,.3); }
+    .equip-card.hotel-card { background: linear-gradient(135deg, #1a3a5e, #0a2540); border: 1px solid rgba(255,255,255,.1); }
+    .equip-card.doc-card { background: linear-gradient(135deg, #2d1f3d, #160b24); border: 1px solid rgba(255,94,58,.3); }
+    .equip-card h4 { font-weight: 900; font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+    .equip-card ul { list-style: none; }
+    .equip-card li { padding: .3rem 0; font-size: .92rem; opacity: .85; display: flex; align-items: center; gap: .5rem; }
+    .equip-card li::before { content: '›'; font-size: 1.2rem; font-weight: 900; }
+    .equip-card.snow-card li::before { color: var(--sky); }
+    .equip-card.hotel-card li::before { color: var(--teal); }
+    .equip-card.doc-card li::before { color: var(--accent); }
+
+    /* ── NORMAS ── */
+    .normas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+    .norma-item {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color .2s;
+    }
+    .norma-item:hover { border-color: var(--accent); }
+    .norma-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .norma-text { font-weight: 700; font-size: .95rem; line-height: 1.4; }
+
+    /* ── VALORES ── */
+    .valores-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .valor-chip {
+      background: linear-gradient(135deg, rgba(0,201,167,.15), rgba(91,200,245,.15));
+      border: 1px solid rgba(0,201,167,.3);
+      border-radius: 50px;
+      padding: .7rem 1.5rem;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      transition: transform .2s, background .2s;
+    }
+    .valor-chip:hover { transform: scale(1.07); background: rgba(0,201,167,.2); }
+
+    /* ── CONSEJOS ── */
+    .consejos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; }
+    .consejo-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      transition: transform .25s;
+    }
+    .consejo-card:hover { transform: translateY(-8px); }
+    .consejo-icon { font-size: 2.5rem; margin-bottom: .8rem; }
+    .consejo-card p { font-weight: 700; font-size: .95rem; opacity: .85; }
+
+    /* ── FOOTER / MENSAJE ── */
+    .message-section {
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      background: linear-gradient(180deg, transparent, rgba(91,200,245,0.05));
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .message-section blockquote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: var(--sky);
+    }
+    .message-section blockquote em { color: white; font-style: normal; }
+    .footer-info {
+      opacity: .5;
+      font-size: .85rem;
+      margin-top: 3rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 120px;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .divider svg { width: 100%; height: 100%; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero-meta { gap: .8rem; }
+      .alert-banner { flex-direction: column; text-align: center; }
+    }
+
+    .highlight { color: var(--gold); }
+    .sky { color: var(--sky); }
+    .teal { color: var(--teal); }
+
+    /* ══════════════════════════════════════
+       JUEGO: MONTA TU MOCHILA
+    ══════════════════════════════════════ */
+    #juego {
+      background: linear-gradient(180deg, transparent, rgba(0,201,167,0.06), transparent);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding: 5rem 1.5rem;
+    }
+    #juego > .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Progress bar */
+    .game-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .game-progress-bar {
+      flex: 1;
+      height: 10px;
+      background: rgba(255,255,255,.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .game-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--sky));
+      border-radius: 10px;
+      transition: width .4s ease;
+      width: 0%;
+    }
+    .game-progress-label {
+      font-weight: 800;
+      font-size: .9rem;
+      color: var(--sky);
+      white-space: nowrap;
+    }
+
+    /* Layout: items + backpack */
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 750px) {
+      .game-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Items grid */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: .9rem;
+    }
+
+    .item-card {
+      background: rgba(255,255,255,0.07);
+      border: 2px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 1rem .8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .15s, border-color .15s, background .15s, opacity .2s;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .item-card:hover:not(.packed):not(.game-over-state) {
+      transform: translateY(-4px) scale(1.04);
+      border-color: var(--sky);
+      background: rgba(91,200,245,.15);
+    }
+    .item-card:active:not(.packed) { transform: scale(0.96); }
+
+    .item-card.packed {
+      border-color: var(--teal);
+      background: rgba(0,201,167,.18);
+      cursor: default;
+    }
+    .item-card.packed::after {
+      content: '✓';
+      position: absolute;
+      top: 6px; right: 9px;
+      font-size: .85rem;
+      font-weight: 900;
+      color: var(--teal);
+    }
+    .item-card.wrong-packed {
+      border-color: var(--accent);
+      background: rgba(255,94,58,.18);
+      animation: shake .4s ease;
+    }
+    .item-card.wrong-packed::after {
+      content: '✗';
+      position: absolute;
+      top: 6px; right: 9px;
+      font-size: .85rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .item-card.missed {
+      border-color: var(--gold);
+      background: rgba(255,209,102,.12);
+      animation: pulse-gold .5s ease;
+    }
+
+    .item-icon { font-size: 2.2rem; margin-bottom: .4rem; display: block; }
+    .item-name { font-size: .78rem; font-weight: 800; line-height: 1.3; }
+
+    @keyframes shake {
+      0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)}
+    }
+    @keyframes pulse-gold {
+      0%{transform:scale(1)} 50%{transform:scale(1.06)} 100%{transform:scale(1)}
+    }
+    @keyframes bounce-in {
+      0%{transform:scale(0);opacity:0} 60%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1}
+    }
+    @keyframes fly-to-bag {
+      0%{transform:scale(1);opacity:1} 50%{transform:scale(1.3);opacity:.8} 100%{transform:scale(0);opacity:0}
+    }
+
+    /* Backpack panel */
+    .backpack-panel {
+      position: sticky;
+      top: 2rem;
+    }
+    .backpack-visual {
+      position: relative;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .backpack-svg-wrap {
+      display: inline-block;
+      position: relative;
+      width: 160px;
+      height: 160px;
+    }
+    .backpack-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 8px 30px rgba(0,201,167,.3));
+      transition: filter .3s;
+    }
+    .backpack-svg-wrap.full svg {
+      filter: drop-shadow(0 8px 40px rgba(0,201,167,.7));
+    }
+    .backpack-count-badge {
+      position: absolute;
+      top: -8px; right: -8px;
+      background: var(--accent);
+      color: white;
+      font-weight: 900;
+      font-size: .85rem;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--deep);
+      animation: bounce-in .3s ease;
+    }
+    .backpack-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      margin-bottom: .5rem;
+    }
+    .packed-mini-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      justify-content: center;
+      min-height: 48px;
+      margin-bottom: 1.2rem;
+    }
+    .mini-item {
+      background: rgba(0,201,167,.2);
+      border: 1px solid rgba(0,201,167,.4);
+      border-radius: 8px;
+      padding: .25rem .6rem;
+      font-size: .72rem;
+      font-weight: 700;
+      display: flex; align-items: center; gap: .3rem;
+      animation: bounce-in .25s ease;
+    }
+
+    /* Buttons */
+    .btn-check {
+      width: 100%;
+      background: linear-gradient(135deg, var(--teal), #00a88a);
+      color: white;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: .9rem;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: transform .15s, box-shadow .15s, opacity .2s;
+      box-shadow: 0 6px 24px rgba(0,201,167,.35);
+      margin-bottom: .7rem;
+    }
+    .btn-check:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,201,167,.5); }
+    .btn-check:disabled { opacity: .45; cursor: not-allowed; }
+
+    .btn-reset {
+      width: 100%;
+      background: transparent;
+      color: rgba(255,255,255,.6);
+      font-weight: 700;
+      font-size: .85rem;
+      padding: .6rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.15);
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-reset:hover { border-color: var(--sky); color: var(--sky); }
+
+    /* Result modal */
+    .result-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,37,64,.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s;
+    }
+    .result-overlay.show { opacity: 1; pointer-events: all; }
+
+    .result-card {
+      background: linear-gradient(135deg, #0d2e5e, #0a2540);
+      border: 2px solid rgba(255,255,255,.15);
+      border-radius: 28px;
+      padding: 2.5rem 2rem;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+      transform: scale(.85);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .result-overlay.show .result-card { transform: scale(1); }
+
+    .result-emoji { font-size: 4.5rem; margin-bottom: .5rem; display: block; }
+    .result-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .result-score {
+      font-size: 1.15rem;
+      opacity: .85;
+      margin-bottom: 1.5rem;
+    }
+    .result-details {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .result-stat {
+      flex: 1;
+      min-width: 100px;
+      background: rgba(255,255,255,.07);
+      border-radius: 14px;
+      padding: .8rem;
+    }
+    .result-stat .num { font-family:'Bebas Neue',sans-serif; font-size: 2rem; display: block; }
+    .result-stat .lbl { font-size: .75rem; opacity: .7; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .result-stat.ok .num { color: var(--teal); }
+    .result-stat.wrong .num { color: var(--accent); }
+    .result-stat.miss .num { color: var(--gold); }
+
+    .result-msg {
+      font-size: .95rem;
+      opacity: .8;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .btn-play-again {
+      background: linear-gradient(135deg, var(--accent), #ff9a3a);
+      color: white;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: .9rem 2.5rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 8px 24px rgba(255,94,58,.4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-play-again:hover { transform: scale(1.05); box-shadow: 0 12px 32px rgba(255,94,58,.5); }
+
+    /* stars */
+    .stars { font-size: 2rem; margin-bottom: .8rem; letter-spacing: .2rem; }
+
+    /* hint strip */
+    .hint-strip {
+      background: rgba(255,209,102,.08);
+      border: 1px solid rgba(255,209,102,.2);
+      border-radius: 12px;
+      padding: .7rem 1rem;
+      font-size: .82rem;
+      font-weight: 700;
+      opacity: .85;
+      text-align: center;
+      margin-top: .8rem;
+      color: var(--gold);
+    }
+
+    .game-over-state { pointer-events: none; }
+
+    /* ══════════════════════════════════════
+       SECCIÓN VÍDEO
+    ══════════════════════════════════════ */
+    .video-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #060e1a;
+      aspect-ratio: 16/9;
+      box-shadow: 0 24px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(91,200,245,.15);
+      transition: box-shadow .3s;
+    }
+    .video-wrapper:hover { box-shadow: 0 30px 100px rgba(0,0,0,.7), 0 0 0 2px rgba(91,200,245,.35); }
+
+    .video-wrapper video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .video-wrapper video.loaded { display: block; }
+
+    /* Placeholder / drop zone */
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: background .25s;
+      background: linear-gradient(135deg, #0d2e5e 0%, #0a1f42 100%);
+    }
+    .video-placeholder.dragging {
+      background: linear-gradient(135deg, #0d3d6e, #0a2a52);
+      outline: 3px dashed var(--sky);
+      outline-offset: -12px;
+    }
+    .video-placeholder:hover { background: linear-gradient(135deg, #112f60, #0a2244); }
+
+    .vp-icon {
+      width: 80px; height: 80px;
+      background: rgba(91,200,245,.12);
+      border: 2px solid rgba(91,200,245,.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      transition: transform .2s, background .2s;
+    }
+    .video-placeholder:hover .vp-icon {
+      transform: scale(1.1);
+      background: rgba(91,200,245,.2);
+    }
+    .vp-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      color: white;
+    }
+    .vp-sub {
+      font-size: .9rem;
+      opacity: .6;
+      font-weight: 600;
+    }
+    .vp-btn {
+      background: linear-gradient(135deg, var(--sky), #2ba8d8);
+      color: var(--deep);
+      font-weight: 900;
+      font-size: .95rem;
+      padding: .75rem 2rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 6px 24px rgba(91,200,245,.35);
+      margin-top: .5rem;
+    }
+    .vp-btn:hover { transform: scale(1.05); box-shadow: 0 10px 32px rgba(91,200,245,.5); }
+
+    /* Snow particles in placeholder */
+    .vp-snow {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .vp-flake {
+      position: absolute;
+      color: rgba(255,255,255,.25);
+      font-size: .7rem;
+      animation: vp-fall linear infinite;
+      user-select: none;
+    }
+    @keyframes vp-fall {
+      from { transform: translateY(-20px); opacity: .7; }
+      to   { transform: translateY(110%);  opacity: 0; }
+    }
+
+    /* Video controls bar */
+    .video-bar {
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 0 0 24px 24px;
+      margin-top: -4px;
+    }
+    .video-bar.show { display: flex; }
+    .vbar-name {
+      flex: 1;
+      font-weight: 700;
+      font-size: .9rem;
+      opacity: .75;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .vbar-change {
+      background: transparent;
+      color: rgba(255,255,255,.5);
+      font-size: .8rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 8px;
+      padding: .35rem .9rem;
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .vbar-change:hover { border-color: var(--sky); color: var(--sky); }
+
+    /* Hidden file input */
+    #videoFileInput { display: none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Snowflakes -->
+  <div class="snowflakes" id="snowflakes"></div>
+
+  <!-- Mountains SVG -->
+  <div class="mountains">
+    <svg viewBox="0 0 1440 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <polygon points="0,300 300,80 480,200 700,20 950,180 1200,60 1440,140 1440,300" fill="#0a2540" opacity=".9"/>
+      <polygon points="0,300 200,150 380,250 600,60 800,200 1050,90 1280,180 1440,100 1440,300" fill="#0d2e5e" opacity=".7"/>
+      <polygon points="0,300 100,220 250,280 450,180 650,260 850,160 1100,230 1300,170 1440,210 1440,300" fill="#0a2540"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <span class="badge">🎿 IES San Benito · 2026</span>
+    <h1>VIAJE<br/><span>A LA NIEVE</span></h1>
+    <p class="hero-sub">Andorra · Pal-Arinsal · Vallnord &nbsp;|&nbsp; 44 aventureros</p>
+    <div class="hero-meta">
+      <div class="meta-pill">📅 22 – 27 Feb</div>
+      <div class="meta-pill">🏨 Hotel Patagonia 4★</div>
+      <div class="meta-pill">✈️ Vueling directo</div>
+      <div class="meta-pill">🎿 8h Clases de esquí</div>
+    </div>
+    <a class="cta" href="#itinerario">Ver el Itinerario ↓</a>
+  </div>
+</div>
+
+<!-- ═══════ ALERTA ═══════ -->
+<div style="max-width:1100px;margin:0 auto;padding:3rem 1.5rem 0;">
+  <div class="alert-banner reveal">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-text">
+      <h3>¡ATENCIÓN! Presentación en aeropuerto</h3>
+      <p>Domingo 22 de febrero a las <strong>05:00h</strong> en el Aeropuerto de Tenerife Norte. <strong>Puntualidad obligatoria.</strong> Llevar documentación original (DNI + tarjeta sanitaria + autorización firmada).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ITINERARIO ═══════ -->
+<section id="itinerario">
+  <span class="section-label reveal">🗓 Día a Día</span>
+  <h2 class="section-title reveal">El <span class="sky">Itinerario</span></h2>
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">22 Febrero · Domingo</div>
+      <div class="tl-title">🛫 Tenerife Norte → Barcelona → Andorra</div>
+      <div class="tl-body">
+        Presentación en el aeropuerto a las <strong>05:00h</strong> con documentación original. Facturación asistida por Viajes El Corte Inglés.<br/>
+        Vuelo directo a Barcelona. Traslado en bus hacia Andorra. Almuerzo en restaurante en ruta. Llegada al hotel, distribución de habitaciones, cena y descanso.
+        <br/><span class="tl-flight">✈️ VY3213 · Tenerife Norte → Barcelona · 07:05 – 11:30</span>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">23 – 26 Febrero</div>
+      <div class="tl-title">🎿 4 Días de Esquí – Sector Pal-Arinsal</div>
+      <div class="tl-body">
+        Media pensión en el hotel + almuerzo caliente en pistas cada día (entrante + segundo + postre + agua).
+        <br/><br/>
+        <strong>Incluido cada día:</strong> Forfait sector Arinsal · 2h clases de esquí · Alquiler de material completo (esquís, botas, bastones y casco obligatorio). Snowboard disponible con suplemento.
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">27 Febrero · Viernes</div>
+      <div class="tl-title">🛬 Andorra → Barcelona → Tenerife Norte</div>
+      <div class="tl-body">
+        Desayuno en el hotel. Traslado al aeropuerto de Barcelona. Vuelo directo de regreso a Tenerife Norte.
+        <br/><span class="tl-flight">✈️ VY3208 · Barcelona → Tenerife Norte · 13:50 – 16:25</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="rgba(255,255,255,0.03)"/></svg></div>
+
+<!-- ═══════ VÍDEO ═══════ -->
+<div class="video-section">
+  <span class="section-label reveal" style="display:block;margin-bottom:.5rem;">🎬 Nuestro viaje</span>
+  <h2 class="section-title reveal">El <span class="sky">Vídeo</span></h2>
+  <input type="file" id="videoFileInput" accept="video/*"/>
+
+  <div class="video-wrapper reveal" id="videoWrapper"
+       onclick="handleVideoClick(event)"
+       ondragover="handleDragOver(event)"
+       ondragleave="handleDragLeave(event)"
+       ondrop="handleDrop(event)">
+
+    <!-- Placeholder -->
+    <div class="video-placeholder" id="videoPlaceholder">
+      <div class="vp-snow" id="vpSnow"></div>
+      <div class="vp-icon">🎥</div>
+      <div class="vp-title">Añade tu vídeo</div>
+      <div class="vp-sub">Haz clic o arrastra tu vídeo aquí</div>
+      <button class="vp-btn" onclick="openFilePicker(event)">📂 Elegir vídeo</button>
+    </div>
+
+    <!-- Player -->
+    <video id="videoPlayer" controls playsinline></video>
+  </div>
+
+  <!-- Bar below video -->
+  <div class="video-bar" id="videoBar">
+    <span>🎬</span>
+    <span class="vbar-name" id="videoFileName">—</span>
+    <button class="vbar-change" onclick="openFilePicker(event)">↺ Cambiar vídeo</button>
+  </div>
+</div>
+
+<!-- ═══════ QUÉ INCLUYE ═══════ -->
+<section id="incluye">
+  <span class="section-label reveal">📦 Todo Incluido</span>
+  <h2 class="section-title reveal">¿Qué <span class="teal">incluye</span>?</h2>
+  <div class="grid-2">
+    <div class="include-card reveal">
+      <h4>✈️ Transporte</h4>
+      <ul>
+        <li>Vuelo ida y vuelta Tenerife – Barcelona (Vueling)</li>
+        <li>1 maleta facturada de 20 kg por persona</li>
+        <li>Descuento residente canario aplicado</li>
+        <li>Bus en destino según itinerario</li>
+        <li>Tasas de aeropuerto e impuestos</li>
+      </ul>
+    </div>
+    <div class="include-card reveal">
+      <h4>🏨 Alojamiento</h4>
+      <ul>
+        <li>5 noches en Hotel Patagonia Arinsal 4★</li>
+        <li>A tan solo 50 metros del telesilla</li>
+        <li>Habitaciones múltiples para alumnos</li>
+        <li>Habitaciones dobles/individuales para profesores</li>
+        <li>Media pensión (agua incluida)</li>
+      </ul>
+    </div>
+    <div class="include-card reveal">
+      <h4>🎿 Esquí</h4>
+      <ul>
+        <li>4 días de forfait en sector Arinsal</li>
+        <li>8 horas de clases (2h/día)</li>
+        <li>4 días alquiler de esquís, botas y bastones</li>
+        <li>Casco incluido (obligatorio en pista)</li>
+        <li>Snowboard disponible con suplemento</li>
+      </ul>
+    </div>
+    <div class="include-card reveal">
+      <h4>🍽️ Comidas</h4>
+      <ul>
+        <li>Almuerzo el primer día en restaurante</li>
+        <li>4 almuerzos en pistas (menú caliente)</li>
+        <li>Desayuno y cena incluidos (media pensión)</li>
+      </ul>
+    </div>
+    <div class="include-card reveal">
+      <h4>🛡️ Seguros & Asistencia</h4>
+      <ul>
+        <li>Seguro de viaje con póliza de nieve</li>
+        <li>Seguro escolar incluido</li>
+        <li>Asistencia telefónica 24h del delegado</li>
+        <li>Asistencia de Viajes El Corte Inglés en aeropuerto</li>
+        <li>Plataforma Titeam para pagos a plazos</li>
+      </ul>
+    </div>
+    <div class="include-card reveal" style="border-color:rgba(255,94,58,.3);">
+      <h4>❌ No incluye</h4>
+      <ul>
+        <li>Extras personales (llamadas, lavandería…)</li>
+        <li>Guía acompañante</li>
+        <li>Tasa turística: 2,09€/persona/día (+16 años, pago directo en hotel)</li>
+        <li>3% cargos de gestión</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EQUIPAJE ═══════ -->
+<section id="equipaje">
+  <span class="section-label reveal">🎒 Prepara la maleta</span>
+  <h2 class="section-title reveal">Equipaje <span class="highlight">Obligatorio</span></h2>
+  <div class="equip-grid">
+    <div class="equip-card snow-card reveal">
+      <h4>🏔️ Para la nieve</h4>
+      <ul>
+        <li>Chaqueta impermeable</li>
+        <li>Pantalón impermeable</li>
+        <li>2 juegos de ropa térmica</li>
+        <li>Calcetines térmicos</li>
+        <li>Guantes impermeables</li>
+        <li>Braga de cuello</li>
+        <li>Gafas de sol UV</li>
+        <li>Crema solar SPF 50</li>
+        <li>Protector labial</li>
+      </ul>
+    </div>
+    <div class="equip-card hotel-card reveal">
+      <h4>🏨 Para el hotel</h4>
+      <ul>
+        <li>Ropa cómoda</li>
+        <li>Pijama</li>
+        <li>Chanclas</li>
+        <li>Neceser</li>
+        <li>Zapatillas de interior</li>
+      </ul>
+    </div>
+    <div class="equip-card doc-card reveal">
+      <h4>📄 Documentación</h4>
+      <ul>
+        <li>DNI (original)</li>
+        <li>Tarjeta sanitaria europea</li>
+        <li>Autorización firmada</li>
+        <li>Medicación personal (informar al profe)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="reveal" style="margin-top:1.5rem;opacity:.7;font-size:.95rem;">⚠️ Maleta máximo <strong>20 kg</strong> · El material de esquí (esquís, botas, bastones y casco) está incluido en el alquiler.</p>
+</section>
+
+<div class="divider"><svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,40 C360,0 1080,80 1440,40 L1440,80 L0,80 Z" fill="rgba(255,255,255,0.03)"/></svg></div>
+
+<!-- ═══════ NORMAS ═══════ -->
+<section id="normas">
+  <span class="section-label reveal">⚠️ Seguridad primero</span>
+  <h2 class="section-title reveal">Normas <span class="sky">Fundamentales</span></h2>
+  <div class="normas-grid">
+    <div class="norma-item reveal"><div class="norma-num">01</div><div class="norma-text">Casco obligatorio en pista en todo momento</div></div>
+    <div class="norma-item reveal"><div class="norma-num">02</div><div class="norma-text">Prohibido esquiar fuera de pista</div></div>
+    <div class="norma-item reveal"><div class="norma-num">03</div><div class="norma-text">No abandonar el grupo ni alejarse sin avisar</div></div>
+    <div class="norma-item reveal"><div class="norma-num">04</div><div class="norma-text">Respeto absoluto a las normas FIS de seguridad</div></div>
+    <div class="norma-item reveal"><div class="norma-num">05</div><div class="norma-text">Puntualidad en todas las actividades</div></div>
+    <div class="norma-item reveal"><div class="norma-num">06</div><div class="norma-text">Cuidado del material de alquiler</div></div>
+    <div class="norma-item reveal"><div class="norma-num">07</div><div class="norma-text">Descanso nocturno obligatorio · Silencio en el hotel</div></div>
+  </div>
+</section>
+
+<!-- ═══════ VALORES ═══════ -->
+<section id="valores">
+  <span class="section-label reveal">🧠 Más que deporte</span>
+  <h2 class="section-title reveal">Objetivos <span class="teal">Educativos</span></h2>
+  <p class="reveal" style="opacity:.8;max-width:700px;margin-bottom:2rem;font-size:1.05rem;">Este viaje no es solo esquiar. Es una experiencia que te va a cambiar. Trabajamos:</p>
+  <div class="valores-wrap">
+    <div class="valor-chip reveal">🧍 Autonomía personal</div>
+    <div class="valor-chip reveal">🤝 Convivencia</div>
+    <div class="valor-chip reveal">💪 Responsabilidad</div>
+    <div class="valor-chip reveal">🧘 Gestión emocional</div>
+    <div class="valor-chip reveal">🔥 Superación del miedo</div>
+    <div class="valor-chip reveal">👥 Trabajo en equipo</div>
+    <div class="valor-chip reveal">🏔️ Cultura de montaña</div>
+  </div>
+</section>
+
+<!-- ═══════ CONSEJOS ═══════ -->
+<section id="consejos">
+  <span class="section-label reveal">🏋️ Rendimiento</span>
+  <h2 class="section-title reveal">Consejos <span class="highlight">Pro</span></h2>
+  <div class="consejos-grid">
+    <div class="consejo-card reveal"><div class="consejo-icon">💧</div><p>Hidratarse constantemente. El frío engaña.</p></div>
+    <div class="consejo-card reveal"><div class="consejo-icon">🍳</div><p>Desayuno completo cada mañana. Sin excusas.</p></div>
+    <div class="consejo-card reveal"><div class="consejo-icon">🧘</div><p>Estiramientos suaves al acabar la jornada.</p></div>
+    <div class="consejo-card reveal"><div class="consejo-icon">😴</div><p>Dormir mínimo 8 horas. El cuerpo lo necesita.</p></div>
+    <div class="consejo-card reveal"><div class="consejo-icon">🚦</div><p>Controlar la velocidad. La seguridad es prioridad.</p></div>
+  </div>
+</section>
+
+<!-- ═══════ JUEGO: MONTA TU MOCHILA ═══════ -->
+<div id="juego">
+  <div class="inner">
+    <span class="section-label reveal" style="display:block;margin-bottom:.5rem;">🎮 ¿Estás listo?</span>
+    <h2 class="section-title reveal">¡Monta tu <span class="teal">Mochila</span>!</h2>
+    <p class="reveal" style="opacity:.8;max-width:640px;margin-bottom:2rem;font-size:1rem;">
+      Selecciona <strong>solo lo que necesitas</strong> para el viaje. Cuidado: hay cosas que sobran 😜. Cuando lo tengas listo, pulsa <em>"¡Revisar mochila!"</em>
+    </p>
+
+    <!-- Progress -->
+    <div class="game-progress-wrap reveal">
+      <span class="game-progress-label" id="progressLabel">0 / 0 necesarios</span>
+      <div class="game-progress-bar"><div class="game-progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="game-layout reveal">
+
+      <!-- LEFT: items -->
+      <div>
+        <div class="items-grid" id="itemsGrid"></div>
+        <div class="hint-strip" id="hintStrip" style="display:none;margin-top:.8rem;"></div>
+      </div>
+
+      <!-- RIGHT: backpack -->
+      <div class="backpack-panel">
+        <div class="backpack-visual">
+          <div class="backpack-svg-wrap" id="bagWrap">
+            <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="15" y="30" width="70" height="75" rx="14" fill="#1a5c8a"/>
+              <rect x="20" y="18" width="60" height="26" rx="10" fill="#0d2e5e"/>
+              <path d="M38 18 Q50 8 62 18" stroke="#5bc8f5" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <rect x="28" y="60" width="44" height="30" rx="8" fill="#0d2e5e" opacity=".8"/>
+              <line x1="35" y1="68" x2="65" y2="68" stroke="#5bc8f5" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="65" cy="68" r="3" fill="#ffd166"/>
+              <rect x="10" y="35" width="8" height="45" rx="4" fill="#0d2e5e"/>
+              <rect x="82" y="35" width="8" height="45" rx="4" fill="#0d2e5e"/>
+              <ellipse cx="35" cy="45" rx="8" ry="12" fill="white" opacity=".06"/>
+            </svg>
+            <div class="backpack-count-badge" id="bagCount" style="display:none;">0</div>
+          </div>
+        </div>
+        <div class="backpack-label">Tu mochila</div>
+        <div class="packed-mini-list" id="miniList"></div>
+        <button class="btn-check" id="btnCheck" onclick="checkBag()">🔍 ¡Revisar mochila!</button>
+        <button class="btn-reset" onclick="resetGame()">↺ Empezar de nuevo</button>
+        <div class="hint-strip" style="margin-top:1rem;">💡 Haz clic en los objetos para meterlos</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- RESULT MODAL -->
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-card">
+    <span class="result-emoji" id="rEmoji"></span>
+    <div class="stars" id="rStars"></div>
+    <div class="result-title" id="rTitle"></div>
+    <div class="result-score" id="rScore"></div>
+    <div class="result-details">
+      <div class="result-stat ok"><span class="num" id="rOk">0</span><span class="lbl">✅ Correctos</span></div>
+      <div class="result-stat wrong"><span class="num" id="rWrong">0</span><span class="lbl">❌ De más</span></div>
+      <div class="result-stat miss"><span class="num" id="rMiss">0</span><span class="lbl">⚠️ Olvidados</span></div>
+    </div>
+    <div class="result-msg" id="rMsg"></div>
+    <button class="btn-play-again" onclick="resetGame()">🎒 ¡Intentarlo de nuevo!</button>
+  </div>
+</div>
+
+<!-- ═══════ MENSAJE FINAL ═══════ -->
+<div class="message-section">
+  <blockquote class="reveal">
+    No vamos a <em>demostrar</em> nada.<br/>
+    Vamos a <span style="color:var(--teal)">aprender.</span><br/>
+    Vamos a <span style="color:var(--gold)">convivir.</span><br/>
+    Y volvemos <em>más fuertes.</em>
+  </blockquote>
+  <p class="reveal" style="opacity:.7;font-size:1rem;">44 viajeros · 41 alumnos + 3 profesores · Hotel Patagonia 4★ Arinsal · 22–27 Febrero 2026</p>
+  <div class="footer-info">
+    <p>IES San Benito · Viaje a la Nieve 2026 · Organizado con Viajes El Corte Inglés</p>
+  </div>
+</div>
+
+<script>
+  // ── SNOWFLAKES ──
+  const container = document.getElementById('snowflakes');
+  for (let i = 0; i < 60; i++) {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    const size = Math.random() * 8 + 3;
+    f.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*8+5}s;
+      animation-delay:${Math.random()*8}s;
+      opacity:${Math.random()*.8+.2};
+    `;
+    container.appendChild(f);
+  }
+
+  // ══════════════════════════════════════
+  // VÍDEO
+  // ══════════════════════════════════════
+  // Snow particles inside placeholder
+  const vpSnow = document.getElementById('vpSnow');
+  for (let i = 0; i < 18; i++) {
+    const f = document.createElement('div');
+    f.className = 'vp-flake';
+    f.textContent = '❄';
+    f.style.cssText = `left:${Math.random()*100}%;animation-duration:${Math.random()*6+4}s;animation-delay:${Math.random()*6}s;font-size:${Math.random()*.6+.5}rem;`;
+    vpSnow.appendChild(f);
+  }
+
+  function openFilePicker(e) {
+    e && e.stopPropagation();
+    document.getElementById('videoFileInput').click();
+  }
+
+  function loadVideo(file) {
+    if (!file || !file.type.startsWith('video/')) return;
+    const url = URL.createObjectURL(file);
+    const player = document.getElementById('videoPlayer');
+    const placeholder = document.getElementById('videoPlaceholder');
+    const bar = document.getElementById('videoBar');
+    const fileName = document.getElementById('videoFileName');
+
+    player.src = url;
+    player.classList.add('loaded');
+    placeholder.style.display = 'none';
+    bar.classList.add('show');
+    fileName.textContent = file.name;
+    player.play().catch(()=>{});
+  }
+
+  document.getElementById('videoFileInput').addEventListener('change', e => {
+    loadVideo(e.target.files[0]);
+  });
+
+  function handleVideoClick(e) {
+    const placeholder = document.getElementById('videoPlaceholder');
+    if (placeholder.style.display === 'none') return;
+    openFilePicker(e);
+  }
+
+  function handleDragOver(e) {
+    e.preventDefault();
+    document.getElementById('videoPlaceholder').classList.add('dragging');
+  }
+  function handleDragLeave() {
+    document.getElementById('videoPlaceholder').classList.remove('dragging');
+  }
+  function handleDrop(e) {
+    e.preventDefault();
+    document.getElementById('videoPlaceholder').classList.remove('dragging');
+    const file = e.dataTransfer.files[0];
+    loadVideo(file);
+  }
+
+  // ══════════════════════════════════════
+  // JUEGO: MONTA TU MOCHILA
+  // ══════════════════════════════════════
+  const ALL_ITEMS = [
+    // ✅ NECESARIOS - nieve
+    { id:'chaqueta',   icon:'🧥', name:'Chaqueta impermeable',   needed:true  },
+    { id:'pantalon',   icon:'👖', name:'Pantalón impermeable',   needed:true  },
+    { id:'termica',    icon:'🩱', name:'Ropa térmica (x2)',       needed:true  },
+    { id:'calcetines', icon:'🧦', name:'Calcetines térmicos',     needed:true  },
+    { id:'guantes',    icon:'🧤', name:'Guantes impermeables',    needed:true  },
+    { id:'braga',      icon:'🧣', name:'Braga de cuello',         needed:true  },
+    { id:'gafas',      icon:'🕶️', name:'Gafas de sol UV',         needed:true  },
+    { id:'crema',      icon:'🧴', name:'Crema solar SPF 50',      needed:true  },
+    { id:'labial',     icon:'💄', name:'Protector labial',        needed:true  },
+    // ✅ NECESARIOS - hotel
+    { id:'pijama',     icon:'😴', name:'Pijama',                  needed:true  },
+    { id:'chanclas',   icon:'🩴', name:'Chanclas',                needed:true  },
+    { id:'neceser',    icon:'🧼', name:'Neceser',                 needed:true  },
+    { id:'zapatillas', icon:'👟', name:'Zapatillas interior',     needed:true  },
+    // ✅ NECESARIOS - documentos
+    { id:'dni',        icon:'🪪', name:'DNI (original)',           needed:true  },
+    { id:'sanit',      icon:'🏥', name:'Tarjeta sanitaria',       needed:true  },
+    { id:'autorizac',  icon:'📋', name:'Autorización firmada',    needed:true  },
+    { id:'medicacion', icon:'💊', name:'Medicación personal',     needed:true  },
+    // ❌ NO NECESARIOS / TRAMPAS
+    { id:'bañador',    icon:'🩱', name:'Bañador de playa',        needed:false, hint:'¡Hace -10°C, no es Maspalomas!' },
+    { id:'sombrilla',  icon:'⛱️', name:'Sombrilla de playa',     needed:false, hint:'Andorra es montaña, no Fuerteventura 😂' },
+    { id:'tabla',      icon:'🏄', name:'Tabla de surf',           needed:false, hint:'El surf es en el agua, no en la nieve 🌊' },
+    { id:'plancha',    icon:'🔌', name:'Plancha de pelo (1200W)', needed:false, hint:'¡Irás con casco! Nadie ve el pelo 😄' },
+    { id:'ps5',        icon:'🎮', name:'PlayStation 5',           needed:false, hint:'¡Hay 4 días de esquí! No habrá tiempo 🎿' },
+    { id:'sandalias',  icon:'🩴', name:'Sandalias de verano',     needed:false, hint:'Con -10°C te quedan literalmente los pies helados ❄️' },
+    { id:'hamaca',     icon:'🛋️', name:'Hamaca de playa',         needed:false, hint:'La nieve no es la mejor superficie para descansar 😅' },
+    { id:'maleta2',    icon:'🧳', name:'Maleta extra grande (30kg)',needed:false,hint:'¡Solo está permitida 1 maleta de 20kg!' },
+    { id:'drone',      icon:'🚁', name:'Dron profesional',        needed:false, hint:'Andorra tiene restricciones para drones 📵' },
+    { id:'fuego',      icon:'🔥', name:'Mechero de fogata',       needed:false, hint:'¡Hay normas FIS de seguridad! Nada de fuego en pistas ⛔' },
+  ];
+
+  // Mezclar aleatoriamente
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length-1; i>0; i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+
+  let items = [];
+  let packed = new Set();
+  const NEEDED_COUNT = ALL_ITEMS.filter(i=>i.needed).length;
+
+  function buildGame() {
+    items = shuffle(ALL_ITEMS);
+    packed = new Set();
+    renderGrid();
+    renderMiniList();
+    updateProgress();
+    document.getElementById('hintStrip').style.display = 'none';
+    document.getElementById('bagCount').style.display = 'none';
+    document.getElementById('bagWrap').classList.remove('full');
+    document.getElementById('btnCheck').disabled = false;
+    document.getElementById('resultOverlay').classList.remove('show');
+    document.querySelectorAll('.item-card').forEach(c => c.classList.remove('game-over-state'));
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById('itemsGrid');
+    grid.innerHTML = items.map(item => `
+      <div class="item-card" id="card-${item.id}" onclick="toggleItem('${item.id}')">
+        <span class="item-icon">${item.icon}</span>
+        <span class="item-name">${item.name}</span>
+      </div>
+    `).join('');
+  }
+
+  function toggleItem(id) {
+    const item = items.find(i => i.id === id);
+    const card = document.getElementById('card-' + id);
+    if (!item || !card) return;
+    if (card.classList.contains('game-over-state')) return;
+
+    if (packed.has(id)) {
+      packed.delete(id);
+      card.classList.remove('packed');
+    } else {
+      packed.add(id);
+      card.classList.add('packed');
+
+      // show funny hint for wrong items
+      if (!item.needed && item.hint) {
+        const strip = document.getElementById('hintStrip');
+        strip.textContent = item.hint;
+        strip.style.display = 'block';
+        clearTimeout(strip._timeout);
+        strip._timeout = setTimeout(() => strip.style.display = 'none', 3500);
+      }
+    }
+    renderMiniList();
+    updateProgress();
+  }
+
+  function renderMiniList() {
+    const list = document.getElementById('miniList');
+    const badge = document.getElementById('bagCount');
+    const bagWrap = document.getElementById('bagWrap');
+    const packedItems = items.filter(i => packed.has(i.id));
+
+    list.innerHTML = packedItems.map(i =>
+      `<div class="mini-item">${i.icon} ${i.name.split(' ')[0]}</div>`
+    ).join('');
+
+    if (packed.size > 0) {
+      badge.style.display = 'flex';
+      badge.textContent = packed.size;
+    } else {
+      badge.style.display = 'none';
+    }
+    if (packed.size >= NEEDED_COUNT) {
+      bagWrap.classList.add('full');
+    } else {
+      bagWrap.classList.remove('full');
+    }
+  }
+
+  function updateProgress() {
+    const correctPacked = items.filter(i => packed.has(i.id) && i.needed).length;
+    const pct = (correctPacked / NEEDED_COUNT) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = correctPacked + ' / ' + NEEDED_COUNT + ' necesarios';
+  }
+
+  function checkBag() {
+    const correct = items.filter(i => i.needed && packed.has(i.id));
+    const wrong   = items.filter(i => !i.needed && packed.has(i.id));
+    const missed  = items.filter(i => i.needed && !packed.has(i.id));
+
+    // Highlight cards
+    document.querySelectorAll('.item-card').forEach(c => {
+      c.classList.add('game-over-state');
+    });
+    wrong.forEach(i  => { const c = document.getElementById('card-'+i.id); c.classList.remove('packed'); c.classList.add('wrong-packed'); });
+    missed.forEach(i => { const c = document.getElementById('card-'+i.id); c.classList.add('missed'); });
+
+    // Score
+    const score = Math.max(0, correct.length - wrong.length);
+    const pct   = Math.round((score / NEEDED_COUNT) * 100);
+
+    // Stars
+    let stars, emoji, title, msg;
+    if (pct === 100 && wrong.length === 0) {
+      stars = '⭐⭐⭐'; emoji = '🏆'; title = '¡MOCHILA PERFECTA!';
+      msg = '¡Eres un crack! Llevas exactamente lo que necesitas. El profesor ya puede fiarse de ti 😎';
+    } else if (pct >= 80 && wrong.length <= 2) {
+      stars = '⭐⭐'; emoji = '🎿'; title = '¡MUY BIEN!';
+      msg = 'Casi perfecto. Repasa los objetos marcados en amarillo que olvidaste y los rojos que metiste de más.';
+    } else if (pct >= 50) {
+      stars = '⭐'; emoji = '😅'; title = '¡PUEDES MEJORAR!';
+      msg = 'Tienes una base, pero te falta afinar. Fíjate en lo que olvidaste y en lo innecesario que metiste.';
+    } else {
+      stars = '❄️'; emoji = '🥶'; title = '¡LA MOCHILA PESA!';
+      msg = '¡Oops! Vas a llegar al aeropuerto con la tabla de surf y sin el DNI 😂. ¡Vuelve a intentarlo!';
+    }
+
+    // Show modal
+    document.getElementById('rEmoji').textContent = emoji;
+    document.getElementById('rStars').textContent = stars;
+    document.getElementById('rTitle').textContent = title;
+    document.getElementById('rScore').textContent = pct + '% completado';
+    document.getElementById('rOk').textContent = correct.length;
+    document.getElementById('rWrong').textContent = wrong.length;
+    document.getElementById('rMiss').textContent = missed.length;
+    document.getElementById('rMsg').textContent = msg;
+
+    setTimeout(() => document.getElementById('resultOverlay').classList.add('show'), 200);
+    document.getElementById('btnCheck').disabled = true;
+  }
+
+  function resetGame() {
+    document.getElementById('resultOverlay').classList.remove('show');
+    setTimeout(buildGame, 350);
+  }
+
+  // Init game when section is visible
+  const gameObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      buildGame();
+      gameObserver.disconnect();
+    }
+  }, { threshold: 0.1 });
+  gameObserver.observe(document.getElementById('juego'));
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
